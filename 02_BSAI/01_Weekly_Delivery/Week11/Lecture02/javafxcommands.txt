@@ -1,0 +1,11 @@
+set "PATH_TO_FX=C:\JavaFX\lib"
+echo %PATH_TO_FX%
+java --module-path "%PATH_TO_FX%" --list-modules | findstr javafx
+
+
+
+javac --module-path "%PATH_TO_FX%" --add-modules javafx.controls GUI01.java
+
+
+
+java --module-path "C:\JavaFX\lib" --add-modules javafx.controls --enable-native-access=javafx.graphics GUI01

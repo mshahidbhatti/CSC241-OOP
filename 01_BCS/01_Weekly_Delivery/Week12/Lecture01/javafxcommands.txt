@@ -1,0 +1,167 @@
+
+============================================================
+JAVA FX - COMMAND LINE REFERENCE
+CSC241 - Object Oriented Programming
+============================================================
+
+1. CHECK JAVA INSTALLATION
+------------------------------------------------------------
+java -version
+javac -version
+
+
+2. SET JAVAFX PATH (TEMPORARY)
+------------------------------------------------------------
+set "PATH_TO_FX=C:\JavaFX\lib"
+
+
+3. SET JAVAFX PATH (PERMANENT)
+------------------------------------------------------------
+setx PATH_TO_FX "C:\JavaFX\lib"
+
+
+4. VERIFY JAVAFX PATH
+------------------------------------------------------------
+echo %PATH_TO_FX%
+
+
+5. LIST JAVAFX MODULES
+------------------------------------------------------------
+java --module-path "%PATH_TO_FX%" --list-modules | findstr javafx
+
+
+6. LIST JAVAFX JAR FILES
+------------------------------------------------------------
+dir /b "%PATH_TO_FX%\*.jar"
+
+
+7. COMPILE JAVA FX PROGRAM
+------------------------------------------------------------
+javac --module-path "%PATH_TO_FX%" --add-modules javafx.controls GUI01.java
+
+
+8. EXECUTE JAVA FX PROGRAM
+------------------------------------------------------------
+java --module-path "%PATH_TO_FX%" --add-modules javafx.controls --enable-native-access=javafx.graphics GUI01
+
+
+9. FIND PACKAGE OF A CLASS (ALL JAR FILES)
+------------------------------------------------------------
+for %J in ("%PATH_TO_FX%\*.jar") do @jar tf "%J" | findstr /L /E /C:"/GridPane.class"
+
+
+10. SEARCH SIMILAR CLASSES
+------------------------------------------------------------
+jar tf "%PATH_TO_FX%\javafx.graphics.jar" | findstr /I Pane
+
+jar tf "%PATH_TO_FX%\javafx.controls.jar" | findstr /I Button
+
+
+11. GENERATE IMPORT STATEMENT
+------------------------------------------------------------
+powershell -NoProfile -Command "Get-ChildItem '%PATH_TO_FX%\*.jar' | ForEach-Object { jar tf $_.FullName } | Where-Object { $_ -match '/GridPane\.class$' } | ForEach-Object { 'import ' + ($_ -replace '/', '.' -replace '\.class$', '') + ';' }"
+
+
+12. LIST METHODS AND CONSTRUCTORS USING JAVAP
+------------------------------------------------------------
+javap --module-path "%PATH_TO_FX%" --module javafx.graphics -public javafx.scene.layout.GridPane
+
+
+13. SEARCH SPECIFIC METHODS USING JAVAP
+------------------------------------------------------------
+javap --module-path "%PATH_TO_FX%" --module javafx.graphics -public javafx.scene.layout.GridPane | findstr /I set
+
+
+14. LIST CONSTRUCTORS ONLY USING JAVAP
+------------------------------------------------------------
+javap --module-path "%PATH_TO_FX%" --module javafx.graphics -public javafx.scene.layout.GridPane | findstr /L /C:"javafx.scene.layout.GridPane("
+
+
+15. EXPLORE MODULE DETAILS
+------------------------------------------------------------
+jar --describe-module --file "%PATH_TO_FX%\javafx.graphics.jar"
+
+
+============================================================
+JAVA REFLECTION
+(Write these statements INSIDE your Java program)
+============================================================
+
+// 16. Get complete class name
+System.out.println(GridPane.class.getName());
+
+// 17. Get simple class name
+System.out.println(GridPane.class.getSimpleName());
+
+// 18. Get package name
+System.out.println(GridPane.class.getPackageName());
+
+// 19. Generate import statement
+System.out.println("import " + GridPane.class.getName() + ";");
+
+// 20. Get module name
+System.out.println(GridPane.class.getModule().getName());
+
+// 21. Get superclass
+System.out.println(GridPane.class.getSuperclass());
+
+// 22. Get implemented interfaces
+for (var i : GridPane.class.getInterfaces()) System.out.println(i);
+
+// 23. List all public methods (including inherited)
+for (var m : GridPane.class.getMethods()) System.out.println(m);
+
+// 24. List methods declared in the class
+for (var m : GridPane.class.getDeclaredMethods()) System.out.println(m);
+
+// 25. List public constructors
+for (var c : GridPane.class.getConstructors()) System.out.println(c);
+
+// 26. List all declared constructors
+for (var c : GridPane.class.getDeclaredConstructors()) System.out.println(c);
+
+// 27. List public fields
+for (var f : GridPane.class.getFields()) System.out.println(f);
+
+// 28. List declared fields
+for (var f : GridPane.class.getDeclaredFields()) System.out.println(f);
+
+// 29. Search setter methods
+for (var m : GridPane.class.getMethods()) if (m.getName().startsWith("set")) System.out.println(m);
+
+// 30. Search getter methods
+for (var m : GridPane.class.getMethods()) if (m.getName().startsWith("get")) System.out.println(m);
+
+// 31. Search methods containing a keyword
+for (var m : GridPane.class.getMethods()) if (m.getName().toLowerCase().contains("gap")) System.out.println(m);
+
+// 32. Display methods of an existing object
+for (var m : pane.getClass().getMethods()) System.out.println(m);
+
+// 33. Display constructors of an existing object's class
+for (var c : pane.getClass().getConstructors()) System.out.println(c);
+
+
+============================================================
+CUSTOM BATCH FILE COMMANDS
+(If batch files are installed)
+============================================================
+
+findfx GridPane
+findfx Button
+methodsfx GridPane
+methodsfx GridPane constructors
+methodsfx GridPane methods
+methodsfx GridPane methods | findstr /I set
+compilefx GUI01.java
+runfx GUI01
+
+
+============================================================
+OFFICIAL DOCUMENTATION
+============================================================
+
+https://openjfx.io/javadoc/26/
+https://openjfx.io/openjfx-docs/
+
+============================================================
