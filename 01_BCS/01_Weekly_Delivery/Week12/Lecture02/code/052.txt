@@ -1,0 +1,143 @@
+Dairy Farm Management
+FA25-BCS-174 	11	
+SP26-BCS-009
+SP26-BCS-035
+
+
+Audio Editor
+001   17
+032	18
+049	18
+
+
+
+
+Pocket Guard
+
+002	
+008
+
+
+
+Table tenis
+003	16
+056	16
+
+
+
+
+
+Assistive speec
+005  
+018
+025
+
+
+
+2D room
+
+051     17
+010
+022
+
+
+gym
+
+037  16
+040
+
+
+vido Editor
+
+011
+028
+048
+
+
+English
+042
+054
+012
+
+
+
+qiz
+
+013
+
+
+photo editor
+
+014
+026
+016
+
+
+Musics Ediot
+
+015
+043
+053
+
+
+video editor
+020
+017
+052
+
+
+
+QR
+019
+031
+041
+
+
+
+
+
+alzhmer
+17
+
+030
+044
+047
+
+17
+057
+021
+029
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
